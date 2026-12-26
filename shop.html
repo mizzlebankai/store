@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop the Vault — KARAT HAUS</title>
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/storefront.css" />
+  <script src="assets/js/tailwind.min.js"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+</head>
+<body class="bg-white text-obsidian overflow-x-hidden">
+  <div id="site-header"></div>
+  <main>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <p class="text-[11px] uppercase tracking-[0.24em] text-champagne font-medium">Signature Pieces</p>
+      <h1 class="font-display text-3xl sm:text-4xl tracking-[0.08em] uppercase mt-1">Shop the Vault</h1>
+      <p class="text-sm text-neutral-500 mt-3 max-w-2xl">Browse the collection by category, compare details, and save pieces to your wishlist.</p>
+      <button type="button" data-action="custom-open" class="inline-flex mt-5 text-xs uppercase tracking-[0.18em] border-b border-obsidian pb-1 hover:text-champagne">Discuss a bespoke piece</button>
+    </section><section id="catalog-section" class="bg-offwhite border-y border-hairline py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Title -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-champagne font-medium">Signature Pieces</p>
+          <h2 id="catalog-heading" class="font-display text-2xl sm:text-3xl tracking-[0.08em] uppercase mt-1">The Vault Collection</h2>
+        </div>
+        <p id="catalog-count" class="text-xs uppercase tracking-[0.16em] text-neutral-500">Showing 12 Pieces</p>
+      </div>
+
+      <!-- Filter Pills & Sort Controls -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-8 border-b border-hairline">
+        <!-- Category Pills -->
+        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex items-center gap-3 shrink-0">
+          <label for="sort-select" class="text-[11px] uppercase tracking-[0.16em] text-neutral-500">Sort</label>
+          <select
+            id="sort-select"
+            class="bg-white border border-hairline rounded-full px-4 py-2 text-xs font-medium text-obsidian focus:outline-none focus:border-obsidian cursor-pointer"
+          >
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filter Banner (e.g. Wishlist or Search) -->
+      <div id="active-filter-banner" class="hidden mb-6 bg-white border border-hairline rounded-xl px-4 py-3 flex items-center justify-between text-xs">
+        <span id="active-filter-text" class="text-obsidian font-medium"></span>
+        <button data-action="filters-clear" class="uppercase tracking-[0.16em] text-champagne font-semibold hover:text-obsidian">Reset View</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-catalog-state" class="hidden text-center py-20 bg-white rounded-2xl border border-hairline">
+        <p class="font-display text-xl tracking-[0.1em] uppercase">No Pieces Found</p>
+        <p class="text-sm text-neutral-500 mt-2">Try adjusting your search query or category filter.</p>
+        <button data-action="filters-clear" class="mt-6 px-6 py-3 bg-obsidian text-white text-xs uppercase tracking-[0.18em] rounded-full hover:bg-champagne hover:text-obsidian transition-colors">
+          Show All Pieces
+        </button>
+      </div>
+    </div>
+  </section><div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div id="quick-view-panel" class="modal-panel bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl grid md:grid-cols-2 relative">
+      <!-- Close Button -->
+      <button data-action="quick-view-close" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 border border-hairline flex items-center justify-center text-obsidian hover:bg-obsidian hover:text-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Image -->
+      <div class="relative bg-offwhite aspect-square md:aspect-auto md:min-h-[480px] overflow-hidden img-fallback">
+        <img id="qv-image" alt="" class="w-full h-full object-cover" />
+        <span id="qv-badge" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian text-champagne text-[10px] font-semibold uppercase tracking-[0.18em]"></span>
+      </div>
+
+      <!-- Details & Variants -->
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <p id="qv-sku" class="text-[10px] uppercase tracking-[0.2em] text-neutral-400"></p>
+          <h3 id="qv-title" class="font-display text-xl sm:text-2xl tracking-[0.04em] mt-1 leading-snug"></h3>
+          <div class="mt-3 flex items-baseline gap-3">
+            <span id="qv-price" class="text-2xl font-semibold text-obsidian"></span>
+            <span class="text-xs text-neutral-500">Ask us about delivery</span>
+          </div>
+
+          <p id="qv-desc" class="mt-4 text-sm text-neutral-600 leading-relaxed"></p>
+
+          <div class="mt-5 py-3.5 border-y border-hairline">
+            <p class="text-[9px] uppercase tracking-[0.16em] text-neutral-400">Material shown</p>
+            <p id="qv-material" class="text-xs font-semibold mt-0.5"></p>
+          </div>
+
+          <!-- Metal / Karat Selector -->
+          <div id="qv-metal-selector" class="mt-5">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 mb-2">
+              Metal: <span id="qv-metal-label" class="text-obsidian font-semibold"></span>
+            </p>
+            <div id="qv-metal-options" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Length / Size Selector -->
+          <div id="qv-size-selector" class="mt-5">
+            <p id="qv-size-heading" class="text-[11px] uppercase tracking-[0.16em] text-neutral-500 mb-2">Select Length / Size</p>
+            <div id="qv-size-options" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Quantity + Add to Bag -->
+        <div class="mt-7 flex items-center gap-3">
+          <div class="flex items-center border border-hairline rounded-full px-2 py-1.5">
+            <button data-action="quick-view-quantity" data-delta="-1" class="w-8 h-8 rounded-full hover:bg-offwhite text-lg leading-none">-</button>
+            <span id="qv-qty" class="w-8 text-center text-sm font-semibold">1</span>
+            <button data-action="quick-view-quantity" data-delta="1" class="w-8 h-8 rounded-full hover:bg-offwhite text-lg leading-none">+</button>
+          </div>
+          <button
+            data-action="quick-view-add"
+            class="flex-1 py-3.5 bg-obsidian text-white text-xs font-semibold uppercase tracking-[0.2em] rounded-full hover:bg-champagne hover:text-obsidian transition-colors"
+          >
+            Add To Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. SLIDE-OUT SHOPPING BAG (CART DRAWER)
+  ========================================================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden">
+    <aside id="cart-drawer" class="drawer-panel translate-x-full ml-auto w-full max-w-md h-full bg-white flex flex-col shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-hairline flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-lg tracking-[0.14em] uppercase">Your Bag</h3>
+          <p id="cart-drawer-subtitle" class="text-[11px] text-neutral-500 mt-0.5">0 items selected</p>
+        </div>
+        <button id="cart-close-btn" aria-label="Close bag" class="p-2 text-obsidian hover:text-champagne">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bg-offwhite px-6 py-2.5 text-[11px] tracking-[0.1em] text-center border-b border-hairline">
+        Delivery details are confirmed for each order
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Cart Footer -->
+      <div class="border-t border-hairline p-6 bg-offwhite space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-neutral-500">
+            <span>Product subtotal</span>
+            <span id="cart-subtotal">USD 0.00</span>
+          </div>
+          <div class="flex justify-between text-neutral-500">
+            <span>Delivery</span>
+            <span class="text-obsidian font-medium">Billed separately</span>
+          </div>
+          <div class="flex justify-between text-base font-semibold pt-2 border-t border-hairline">
+            <span>Pay now</span>
+            <span id="cart-total">USD 0.00</span>
+          </div>
+        </div>
+
+        <button
+          id="checkout-btn"
+          data-action="checkout-open"
+          class="w-full py-4 bg-obsidian text-white text-xs font-semibold uppercase tracking-[0.2em] rounded-full hover:bg-champagne hover:text-obsidian transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       PAYSTACK CHECKOUT
+  ========================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button data-action="checkout-close" class="absolute top-4 right-4 p-2 text-neutral-500 hover:text-obsidian">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="checkout-form-view">
+        <p class="text-[10px] uppercase tracking-[0.24em] text-champagne font-semibold">KARAT HAUS</p>
+        <h3 class="font-display text-2xl tracking-[0.06em] mt-1">Complete Your Order</h3>
+
+        <div class="mt-5 p-4 rounded-2xl bg-offwhite border border-hairline flex items-center justify-between">
+          <div>
+            <p class="text-xs text-neutral-500">Product subtotal</p>
+            <p id="checkout-summary-items" class="text-xs font-medium text-obsidian mt-0.5">0 items</p>
+          </div>
+          <p id="checkout-summary-total" class="font-display text-xl font-semibold">USD 0.00</p>
+        </div>
+
+        <form id="checkout-form" class="mt-5 space-y-4">
+          <div>
+            <label for="checkout-name" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Full Name</label>
+            <input id="checkout-name" name="name" autocomplete="name" required type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+          </div>
+          <div>
+            <label for="checkout-email" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Email Address</label>
+            <input id="checkout-email" name="email" autocomplete="email" required type="email" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+          </div>
+          <div>
+            <label for="checkout-phone" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Phone Number</label>
+            <input id="checkout-phone" name="phone" autocomplete="tel" required type="tel" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+          </div>
+          <div>
+            <label for="checkout-country" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Shipping Country</label>
+            <select id="checkout-country" name="country" autocomplete="country" required class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-obsidian">
+              <option value="">Choose a country</option>
+              <option value="GH">Ghana</option>
+              <option value="US">United States</option>
+              <option value="GB">United Kingdom</option>
+              <option value="CA">Canada</option>
+              <option value="AU">Australia</option>
+              <option value="DE">Germany</option>
+              <option value="FR">France</option>
+              <option value="AE">United Arab Emirates</option>
+            </select>
+          </div>
+          <div>
+            <label for="checkout-address-line1" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Street Address</label>
+            <input id="checkout-address-line1" name="addressLine1" autocomplete="address-line1" required type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+          </div>
+          <div>
+            <label for="checkout-address-line2" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Apartment, Suite, or Unit (optional)</label>
+            <input id="checkout-address-line2" name="addressLine2" autocomplete="address-line2" type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="checkout-city" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">City</label>
+              <input id="checkout-city" name="city" autocomplete="address-level2" required type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+            </div>
+            <div>
+              <label for="checkout-region" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">State / Region / Emirate</label>
+              <input id="checkout-region" name="region" autocomplete="address-level1" required type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+            </div>
+          </div>
+          <div>
+            <label for="checkout-postal-code" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Postal / Digital Address (not required for Ghana or UAE)</label>
+            <input id="checkout-postal-code" name="postalCode" autocomplete="postal-code" type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+          </div>
+
+          <p data-checkout-error role="alert" class="hidden text-sm text-red-700"></p>
+          <button type="submit" data-label="Continue to Paystack" class="w-full py-4 bg-obsidian text-white text-xs font-semibold uppercase tracking-[0.2em] rounded-full hover:bg-champagne hover:text-obsidian transition-colors mt-2">
+            Continue to Paystack
+          </button>
+          <p class="text-[11px] text-center text-neutral-500">Product prices and Paystack charges are in USD. Delivery is quoted and charged separately after checkout. International shipments use DHL’s high-value insured service.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM BESPOKE QUOTE MODAL
+  ========================================================== -->
+  <div id="custom-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button data-action="custom-close" class="absolute top-4 right-4 p-2 text-neutral-500 hover:text-obsidian">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="custom-form-view">
+        <p class="text-[10px] uppercase tracking-[0.24em] text-champagne font-semibold">Bespoke Atelier</p>
+        <h3 class="font-display text-2xl tracking-[0.06em] mt-1">Share a Bespoke Idea</h3>
+        <p class="text-xs text-neutral-500 mt-1">WhatsApp will open with your draft. Review it and send it to start a conversation.</p>
+
+        <form id="custom-quote-form" class="mt-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="custom-name" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1">Full Name</label>
+              <input id="custom-name" name="name" autocomplete="name" required type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+            </div>
+            <div>
+              <label for="custom-email" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1">Email</label>
+              <input id="custom-email" name="email" autocomplete="email" required type="email" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="custom-piece-type" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1">Piece Type</label>
+              <select id="custom-piece-type" name="pieceType" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-obsidian">
+                <option>Pendant</option>
+                <option>Chain</option>
+                <option>Ring</option>
+                <option>Bracelet</option>
+                <option>Watch</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="custom-metal" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1">Preferred Metal</label>
+              <select id="custom-metal" name="metal" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-obsidian">
+                <option>14K Yellow Gold</option>
+                <option>14K White Gold</option>
+                <option>14K Rose Gold</option>
+                <option>18K Yellow Gold</option>
+                <option>Other / Not sure</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="custom-budget" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1">Budget Range (USD)</label>
+            <select id="custom-budget" name="budget" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-obsidian">
+              <option>USD 2,000 – 5,000</option>
+              <option>USD 5,000 – 12,000</option>
+              <option>USD 12,000 – 25,000</option>
+              <option>USD 25,000+</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="custom-description" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1">Project Description</label>
+            <textarea id="custom-description" name="description" required rows="3" placeholder="Describe your design, preferred size, and materials you have in mind." class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-obsidian"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-obsidian text-white text-xs font-semibold uppercase tracking-[0.2em] rounded-full hover:bg-champagne hover:text-obsidian transition-colors">
+            Continue to WhatsApp
+          </button>
+          <p class="text-xs text-neutral-500 text-center">Your details are placed in a WhatsApp link to prepare a draft. Review it there and press Send to contact us.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  </main>
+  <div id="site-footer"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+  <script src="assets/js/site-shell.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/paystack-checkout.js"></script>
+  <script src="assets/js/storefront.js"></script>
+</body>
+</html>

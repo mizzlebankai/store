@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Bag — KARAT HAUS</title>
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/storefront.css" />
+  <script src="assets/js/tailwind.min.js"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+</head>
+<body class="bg-white text-obsidian overflow-x-hidden">
+  <div id="site-header"></div>
+  <main>
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <p class="text-[11px] uppercase tracking-[0.24em] text-champagne font-medium">Your Selection</p>
+      <h1 class="font-display text-3xl sm:text-4xl tracking-[0.08em] uppercase mt-2">Shopping Bag</h1>
+      <div class="grid lg:grid-cols-[1fr_340px] gap-10 mt-9">
+        <div class="min-w-0">
+          <div id="cart-empty" class="hidden text-center py-16 border border-hairline rounded-2xl">
+            <p class="font-display text-xl uppercase tracking-[0.1em]">Your bag is empty</p>
+            <p class="text-sm text-neutral-500 mt-2">Explore the vault to find your next signature piece.</p>
+            <a href="shop.html" class="inline-flex mt-6 px-6 py-3 bg-obsidian text-white text-xs uppercase tracking-[0.18em] rounded-full">Shop the Vault</a>
+          </div>
+          <div id="cart-items" class="space-y-4"></div>
+        </div>
+        <aside class="min-w-0 h-fit bg-offwhite border border-hairline rounded-2xl p-5 sm:p-6">
+          <h2 class="font-display text-lg uppercase tracking-[0.1em]">Order Summary</h2>
+          <div class="space-y-2 mt-6 text-sm">
+            <div class="flex justify-between text-neutral-500"><span>Product subtotal</span><span id="cart-subtotal">USD 0.00</span></div>
+            <div class="flex justify-between text-neutral-500"><span>Delivery</span><span class="text-obsidian font-medium">Billed separately</span></div>
+            <div class="flex justify-between border-t border-hairline pt-3 text-base font-semibold"><span>Pay now</span><span id="cart-total">USD 0.00</span></div>
+          </div>
+          <button id="checkout-btn" type="button" class="w-full mt-6 py-4 bg-obsidian text-white text-xs font-semibold uppercase tracking-[0.2em] rounded-full hover:bg-champagne hover:text-obsidian disabled:opacity-40 disabled:cursor-not-allowed">Checkout</button>
+          <p class="text-[11px] text-neutral-500 text-center mt-3">Pay now for the products in your bag. Delivery is quoted and charged separately after checkout; international shipments use DHL’s high-value insured service.</p>
+        </aside>
+      </div>
+    </section>
+    <div id="checkout-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+      <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+        <button id="checkout-close" type="button" aria-label="Close checkout" class="absolute top-4 right-4 p-2 text-neutral-500 hover:text-obsidian">Close</button>
+        <div id="checkout-form-view">
+          <p class="text-[10px] uppercase tracking-[0.24em] text-champagne font-semibold">KARAT HAUS</p>
+          <h2 class="font-display text-2xl tracking-[0.06em] mt-1">Complete Your Order</h2>
+          <p id="checkout-summary" class="text-sm text-neutral-600 mt-4"></p>
+          <form id="checkout-form" class="mt-5 space-y-4">
+            <div><label for="checkout-name" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Full Name</label><input id="checkout-name" name="name" autocomplete="name" required type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label for="checkout-email" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Email Address</label><input id="checkout-email" name="email" autocomplete="email" required type="email" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label for="checkout-phone" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Phone Number</label><input id="checkout-phone" name="phone" autocomplete="tel" required type="tel" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div>
+              <label for="checkout-country" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Shipping Country</label>
+              <select id="checkout-country" name="country" autocomplete="country" required class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm bg-white">
+                <option value="">Choose a country</option>
+                <option value="GH">Ghana</option>
+                <option value="US">United States</option>
+                <option value="GB">United Kingdom</option>
+                <option value="CA">Canada</option>
+                <option value="AU">Australia</option>
+                <option value="DE">Germany</option>
+                <option value="FR">France</option>
+                <option value="AE">United Arab Emirates</option>
+              </select>
+            </div>
+            <div><label for="checkout-address-line1" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Street Address</label><input id="checkout-address-line1" name="addressLine1" autocomplete="address-line1" required type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label for="checkout-address-line2" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Apartment, Suite, or Unit (optional)</label><input id="checkout-address-line2" name="addressLine2" autocomplete="address-line2" type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div><label for="checkout-city" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">City</label><input id="checkout-city" name="city" autocomplete="address-level2" required type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm" /></div>
+              <div><label for="checkout-region" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">State / Region / Emirate</label><input id="checkout-region" name="region" autocomplete="address-level1" required type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm" /></div>
+            </div>
+            <div><label for="checkout-postal-code" class="block text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-1.5">Postal / Digital Address (not required for Ghana or UAE)</label><input id="checkout-postal-code" name="postalCode" autocomplete="postal-code" type="text" class="w-full border border-hairline rounded-xl px-4 py-2.5 text-sm" /></div>
+            <p data-checkout-error role="alert" class="hidden text-sm text-red-700"></p>
+            <button type="submit" data-label="Continue to Paystack" class="w-full py-4 bg-obsidian text-white text-xs font-semibold uppercase tracking-[0.2em] rounded-full">Continue to Paystack</button>
+            <p class="text-[11px] text-neutral-500">Product prices and Paystack charges are in USD. Delivery is quoted and billed separately after checkout. International shipments use DHL’s high-value insured service.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+  <script src="assets/js/site-shell.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/paystack-checkout.js"></script>
+  <script src="assets/js/cart-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Status — KARAT HAUS</title>
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/storefront.css" />
+  <script src="assets/js/tailwind.min.js"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+</head>
+<body class="bg-white text-obsidian overflow-x-hidden">
+  <div id="site-header"></div>
+  <main>
+    <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+      <p class="text-[11px] uppercase tracking-[0.24em] text-champagne font-medium">KARAT HAUS</p>
+      <h1 id="payment-heading" class="font-display text-3xl sm:text-4xl tracking-[0.08em] uppercase mt-3">Checking your payment</h1>
+      <p id="payment-status" role="status" aria-live="polite" class="text-sm text-neutral-600 leading-relaxed mt-5">We’re verifying your Paystack transaction. Please keep this page open.</p>
+      <p id="payment-reference" class="hidden text-xs text-neutral-500 mt-4"></p>
+      <button id="retry-verification" type="button" class="hidden mt-6 px-6 py-3 border border-obsidian text-obsidian text-xs uppercase tracking-[0.16em] rounded-full hover:bg-obsidian hover:text-white">Retry verification</button>
+      <a href="shop.html" class="inline-flex mt-8 px-6 py-3 bg-obsidian text-white text-xs uppercase tracking-[0.18em] rounded-full hover:bg-champagne hover:text-obsidian">Return to the Vault</a>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+  <script src="assets/js/site-shell.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/payment-result.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #0a0a0a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .product-card img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .quick-view-btn {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+    .product-card:hover .quick-view-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide-over drawer transitions */
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-panel {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Hide scrollbar on filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Fallback image styling */
+    .img-fallback {
+      background: linear-gradient(135deg, #171717 0%, #2a241b 50%, #0a0a0a 100%);
+    }
+
+.metal-yellow {
+  background-color: #d4af37;
+}
+
+.metal-white {
+  background-color: #d9d9d9;
+}
+
+.metal-rose {
+  background-color: #c88d7b;
+}
+
+@media (max-width: 360px) {
+  #main-header .brand-monogram {
+    display: none;
+  }
+}
+
+html { scroll-padding-top: 5.5rem; }
+
+button, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c9a96e;
+  outline-offset: 3px;
+}
+
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-card:focus-within .quick-view-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none) {
+  .quick-view-btn {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
